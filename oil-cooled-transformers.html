@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oil-Cooled Transformers, Part by Part | Rajsan Electromech</title>
+<meta name="description" content="Oil-cooled transformers from Rajsan Electromech, Vadodara: tank parts in 3D, how the oil carries heat to the fins, and what to send for a price.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tank.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="tankpage">
+<div class="progress"></div>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="RE digitronics logo">
+      <span><b>RAJSAN</b><small>ELECTROMECH</small></span>
+    </a>
+    <button class="burger" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <div class="drop">
+        <a href="products.html">Products &#9662;</a>
+        <div class="drop-menu">
+          <a href="transformers.html">Transformers</a>
+          <a href="instrument-transformers.html">Current & Potential Transformers</a>
+          <a href="chokes.html">Chokes</a>
+          <a href="stabilizers.html">Servo Stabilizers & CVT</a>
+          <a href="testing-equipment.html">H.V. Testers & Test Benches</a>
+        </div>
+      </div>
+      <a href="oil-cooled-transformers.html" class="active" aria-current="page">Oil-Cooled Transformers</a>
+      <a href="manufacturing.html">Manufacturing</a>
+      <a href="production-line.html">Production Line</a>
+      <a href="quality.html">Quality</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="subnav" aria-label="On this page">
+  <div class="wrap"><a href="#parts">Parts</a><a href="#oil">How it cools</a><a href="#check">Seven things</a><a href="#faq">Questions</a><a href="#field">On site</a></div>
+</nav>
+
+<section class="tk-hero" id="parts">
+  <div class="wrap">
+    <h1 class="tk-title">Oil-cooled transformers</h1>
+    <div class="tk-pick">
+      <div class="tk-parts" data-use="part">
+        <span>Pick a part</span>
+        <button type="button" class="on" aria-pressed="true" data-val="fins" data-text="Thin folds of steel along the tank wall. Warm oil passes inside them and air passes outside, so they give the heat away.">Fin walls</button>
+        <button type="button" aria-pressed="false" data-val="body" data-text="The welded steel box that holds the core, the windings and the insulating oil.">Tank body</button>
+        <button type="button" aria-pressed="false" data-val="cover" data-text="Closes the tank over a gasket to keep moisture out. Lugs on top are used for lifting.">Top cover</button>
+        <button type="button" aria-pressed="false" data-val="conservator" data-text="A small drum above the cover. It takes up the oil as it expands and keeps the tank full as it cools.">Conservator</button>
+        <button type="button" aria-pressed="false" data-val="bushings" data-text="Porcelain insulators that carry the winding leads safely through the metal cover.">Bushings</button>
+        <button type="button" aria-pressed="false" data-val="valves" data-text="Used to fill the tank, drain it and draw an oil sample for checking.">Valves</button>
+        <button type="button" aria-pressed="false" data-val="base" data-text="Steel channels under the tank, used to fix, lift and move the unit.">Base channels</button>
+      </div>
+      <div class="stage use-stage tk-stage" data-model="oil-tank" data-label="3D model of an oil-cooled transformer with the chosen part highlighted"></div>
+      <div class="tk-about">
+        <p id="partText" aria-live="polite">Thin folds of steel along the tank wall. Warm oil passes inside them and air passes outside, so they give the heat away.</p>
+        <a class="btn slant" href="contact.html?product=Transformer">Get a price</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tk-oil" id="oil">
+  <div class="wrap">
+    <div data-reveal="left">
+      <h2 class="tk-title">Heat does the pumping.</h2>
+      <p>Under load the windings warm up. The hot oil rises to the cover, sinks down through the fins, and returns cooled at the bottom.</p>
+      <div class="tk-load">
+        <label for="load">Transformer load <output id="loadOut">70%</output></label>
+        <input type="range" id="load" min="0" max="100" value="70">
+        <small id="loadState"></small>
+      </div>
+    </div>
+    <canvas id="oilCanvas" role="img" aria-label="Cross section of an oil-cooled transformer: oil rises past the windings and falls through the fins"></canvas>
+  </div>
+</section>
+
+<section class="tk-check" id="check">
+  <div class="wrap">
+    <figure class="tk-photo">
+      <div class="tk-frame">
+        <img src="images/real/oil-transformer.jpg" alt="Oil-cooled transformer with finned walls, conservator and bushings" width="1280" height="1179">
+        <span class="tk-focus" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <figcaption>Representative photograph.</figcaption>
+    </figure>
+    <div>
+      <h2 class="tk-title">Seven things<br>to check</h2>
+      <ol class="tk-list">
+        <li class="on" data-box="26.5,40.7,48,46"><h3>Fins around the tank</h3><p>Even, straight folds give the oil a large surface to cool on. Look for dents and oil stains.</p></li>
+        <li data-box="55,25,22.5,18"><h3>Oil conservator</h3><p>The drum above the cover gives warm oil room to expand.</p></li>
+        <li data-box="6.5,0.5,13.5,37"><h3>High voltage bushing</h3><p>The sheds on the porcelain make the surface path longer. They should be clean and uncracked.</p></li>
+        <li data-box="31.5,28.5,27,12"><h3>Cover terminals</h3><p>Connections on the cover must be tight. A loose one runs hot.</p></li>
+        <li data-box="4.5,36.5,67,8"><h3>Sealed cover</h3><p>A bolted cover on a gasket keeps the oil in and the moisture out.</p></li>
+        <li data-box="40.5,54.5,10.5,21"><h3>Rating plate</h3><p>kVA, voltages, currents and phase. Check that they match your order.</p></li>
+        <li data-box="29,81,47,14"><h3>Base and wheels</h3><p>A firm base carries the weight of the core, windings and oil.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="tk-ask" id="faq">
+  <div class="wrap">
+    <h2 class="tk-title" data-reveal="up">Before you order</h2>
+    <div class="faq tk-faq" data-reveal="up">
+      <details><summary>What rating can you build?</summary><p>Tell us the kVA, primary and secondary voltage and phase, and we will confirm whether we can build it.</p></details>
+      <details><summary>Single phase or three phase?</summary><p>Rajsan Electromech makes both single phase and three phase transformers.</p></details>
+      <details><summary>Does it need a pump or a fan?</summary><p>Natural oil cooling needs neither: warm oil rises and cooled oil sinks by itself. Some large ratings add fans.</p></details>
+      <details><summary>How is a unit checked before dispatch?</summary><p>Our testing lab has a testing panel, digital meters, a high voltage breakdown tester and a Megger.</p></details>
+      <details><summary>What should we send for a price?</summary><p>Rating, voltages, phase, quantity and, if you have one, a drawing with the space available.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="tk-field" id="field">
+  <img src="images/real/oil-field.jpg" alt="Distribution transformer mounted between two poles beside a field" width="1280" height="960" loading="lazy">
+  <div class="wrap" data-reveal="up">
+    <h2 class="tk-title">Built to stand outside</h2>
+    <p>Oil insulates the windings and carries their heat to the tank wall, and the sealed tank shuts out rain and dust.</p>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>RAJSAN ELECTROMECH</h4>
+        <p>ISO 9001:2015 registered company.<br>Manufacturer of transformers, chokes, CVT, stabilizers, H.V. testers and test benches since 1988.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <a href="transformers.html">Transformers</a>
+        <a href="oil-cooled-transformers.html">Oil-Cooled Transformers</a>
+        <a href="instrument-transformers.html">Current & Potential Transformers</a>
+        <a href="chokes.html">Chokes</a>
+        <a href="stabilizers.html">Servo Stabilizers & CVT</a>
+        <a href="testing-equipment.html">H.V. Testers & Test Benches</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About us</a><a href="manufacturing.html">Manufacturing</a><a href="production-line.html">Production Line</a><a href="quality.html">Quality</a><a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Reach us</h4>
+        <p>30, G.I.D.C. Estate, Makarpura, Vadodara - 390 010, Gujarat, India</p>
+        <a href="tel:+919824298800">Mobile: +91 98242 98800</a>
+        <a href="tel:+912652647238">Telefax: 0265-2647238</a>
+        <a href="mailto:rajsandigitronics@yahoo.com">rajsandigitronics@yahoo.com</a>
+      </div>
+    </div>
+    <div class="base">&copy; <span data-year>2026</span> Rajsan Electromech, Vadodara. All rights reserved. Photographs are representative. <a href="credits.html">Photo credits</a></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="Back to top">&#8593;</button>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/models.js"></script>
+<script src="js/tank.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
