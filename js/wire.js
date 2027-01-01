@@ -10,11 +10,11 @@
 
   var REEL =
     '<svg viewBox="0 0 100 100" aria-hidden="true"><g class="reel-turn">' +
-    '<circle cx="50" cy="50" r="48" fill="#2e1f4f"/>' +
+    '<circle cx="50" cy="50" r="48" fill="#002782"/>' +
     '<circle cx="50" cy="50" r="39" fill="#b8621f"/>' +
     '<g fill="none" stroke="#f0a866" stroke-width="2"><circle cx="50" cy="50" r="35"/><circle cx="50" cy="50" r="29"/><circle cx="50" cy="50" r="23"/></g>' +
-    '<circle cx="50" cy="50" r="17" fill="#d8d3e6"/>' +
-    '<g fill="#2e1f4f"><circle cx="50" cy="40" r="4"/><circle cx="41" cy="55" r="4"/><circle cx="59" cy="55" r="4"/></g>' +
+    '<circle cx="50" cy="50" r="17" fill="#d3d9e6"/>' +
+    '<g fill="#002782"><circle cx="50" cy="40" r="4"/><circle cx="41" cy="55" r="4"/><circle cx="59" cy="55" r="4"/></g>' +
     '</g></svg>';
 
   var LAMP =
@@ -25,9 +25,9 @@
     '<path d="M32 108H14M148 108h18M49 149l-13 13M131 149l13 13M90 166v17M49 67L36 54M131 67l13-13"/></g>' +
     '<path class="lamp-glass" d="M74 50C74 68 50 80 50 110a40 40 0 0 0 80 0c0-30-24-42-24-60z"/>' +
     '<path class="lamp-filament" d="M82 52v40l-8 20 8-7 8 9 8-9 8 7-8-20V52" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
-    '<rect x="70" y="14" width="40" height="38" rx="5" fill="#9a93ad"/>' +
-    '<path d="M70 25h40M70 34h40M70 43h40" stroke="#5c5478" stroke-width="3"/>' +
-    '<rect x="78" y="0" width="24" height="16" rx="4" fill="#2e1f4f"/>' +
+    '<rect x="70" y="14" width="40" height="38" rx="5" fill="#939bad"/>' +
+    '<path d="M70 25h40M70 34h40M70 43h40" stroke="#1f49ad" stroke-width="3"/>' +
+    '<rect x="78" y="0" width="24" height="16" rx="4" fill="#002782"/>' +
     '</svg>';
 
   function el(tag, cls, parent) {
@@ -56,7 +56,7 @@
     box.appendChild(svg);
     var strands = ["wire-edge", "wire-copper", "wire-twist", "wire-shine", "wire-current"].map(function (c) { return path(svg, c); });
     var plug = document.createElementNS(NS, "g");
-    plug.innerHTML = '<rect x="-8" y="-20" width="16" height="16" rx="4" fill="#2e1f4f"/><path d="M-4 -4v10M4 -4v10" stroke="#c9963f" stroke-width="3.5" stroke-linecap="round"/>';
+    plug.innerHTML = '<rect x="-8" y="-20" width="16" height="16" rx="4" fill="#002782"/><path d="M-4 -4v10M4 -4v10" stroke="#c9963f" stroke-width="3.5" stroke-linecap="round"/>';
     svg.appendChild(plug);
 
     var reel = el("figure", "wire-reel", box);

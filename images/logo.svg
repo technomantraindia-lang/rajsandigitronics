@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 110 1207 875" width="1207" height="875" role="img" aria-label="RE logo">
+  <path fill="#002782" d="M39 110H1246V985H39Z"/>
+  <!-- R -->
+  <path fill="#fff" fill-rule="evenodd" d="M121 214H445C540 218 598 290 598 385V490C598 570 555 620 482 637L672 903H508L338 652H260V906H121ZM260 327H385C425 330 446 355 446 397V480C446 520 420 546 378 546H260Z"/>
+  <!-- E, cut out of the right edge -->
+  <path fill="#fff" d="M1246 222H990C870 222 780 330 746 453H1246ZM1246 569H873C893 600 905 640 905 685C905 745 878 800 841 840H1246Z"/>
+</svg>

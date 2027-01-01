@@ -47,10 +47,10 @@
     yellow: mat(0xf2b705, 0.2, 0.45),
     green: mat(0x23a566, 0.25, 0.45),
     ceramic: mat(0x8a3b22, 0.1, 0.22),
-    floor: mat(0x241b3d, 0.2, 0.8),
+    floor: mat(0x0d204b, 0.2, 0.8),
     lamp: mat(0x39ff88, 0, 0.4, { emissive: 0x1fbf5f }),
     lampRed: mat(0xff4455, 0, 0.4, { emissive: 0xc8202f }),
-    lampOff: mat(0x454255, 0.1, 0.5)
+    lampOff: mat(0x173680, 0.1, 0.5)
   };
 
   /* ---------- primitives ---------- */
@@ -146,7 +146,7 @@
     var g = c.getContext("2d");
     g.fillStyle = opt.bg || "#f1f2f5";
     g.fillRect(0, 0, c.width, c.height);
-    g.fillStyle = opt.color || "#2e1f4f";
+    g.fillStyle = opt.color || "#002782";
     g.textAlign = "center"; g.textBaseline = "middle";
     var lines = String(text).split("\n"), size = Math.min(c.height / (lines.length + 0.6), 90);
     lines.forEach(function (l, i) {
@@ -443,9 +443,9 @@
   });
 
   R("winder", function (root) {
-    box(root, 4.2, 0.35, 1.7, M.green, 0, -1.3, 0);
-    box(root, 0.9, 1.8, 1.2, M.green, -1.55, -0.25, 0);
-    box(root, 0.5, 1.4, 0.8, M.green, 1.7, -0.45, 0);
+    box(root, 4.2, 0.35, 1.7, M.blue, 0, -1.3, 0);
+    box(root, 0.9, 1.8, 1.2, M.blue, -1.55, -0.25, 0);
+    box(root, 0.5, 1.4, 0.8, M.blue, 1.7, -0.45, 0);
     var spin = group(root, 0, 0.1, 0);
     cyl(spin, 0.07, 3.0, M.steel, 0, 0, 0, 16).rotation.z = Math.PI / 2;
     var bob = group(spin);
@@ -504,9 +504,9 @@
 
   R("globe", function (root) {
     var g = group(root);
-    sphere(g, 1.45, mat(0x2e1f4f, 0.4, 0.5), 0, 0, 0);
+    sphere(g, 1.45, mat(0x002782, 0.4, 0.5), 0, 0, 0);
     g.add(new T.LineSegments(new T.WireframeGeometry(new T.SphereGeometry(1.47, 20, 14)),
-      new T.LineBasicMaterial({ color: 0x8c7cc9, transparent: true, opacity: 0.45 })));
+      new T.LineBasicMaterial({ color: 0x7c93c9, transparent: true, opacity: 0.45 })));
     /* marker at Vadodara, 22.3 N 73.2 E */
     var lat = 22.3 * Math.PI / 180, lon = 73.2 * Math.PI / 180;
     var dir = new T.Vector3(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon));
@@ -570,10 +570,10 @@
       g.add(m);
       return m;
     }
-    ring(2.25, 2.29, 0xff6a5a, 0.8);
-    ring(0, 2.25, 0x6a48c8, 0.12);
-    ring(2.55, 2.57, 0x8c7cc9, 0.45);
-    var arcs = [ring(2.38, 2.48, 0xff6a5a, 0.7, 0, 1.2), ring(2.38, 2.48, 0xf2a14a, 0.7, Math.PI, 0.7), ring(2.68, 2.72, 0x5be49b, 0.6, 2, 0.9)];
+    ring(2.25, 2.29, 0x5ea2ff, 0.8);
+    ring(0, 2.25, 0x486ec8, 0.12);
+    ring(2.55, 2.57, 0x7c93c9, 0.45);
+    var arcs = [ring(2.38, 2.48, 0x5ea2ff, 0.7, 0, 1.2), ring(2.38, 2.48, 0x8fe0ff, 0.7, Math.PI, 0.7), ring(2.68, 2.72, 0x5be49b, 0.6, 2, 0.9)];
     var n = 46, pos = new Float32Array(n * 3), seed = [];
     for (var i = 0; i < n; i++) seed.push([Math.random() * Math.PI * 2, 1.6 + Math.random() * 1.1, Math.random(), 0.25 + Math.random() * 0.5]);
     var geo = new T.BufferGeometry();
@@ -677,11 +677,11 @@
     var scene = new T.Scene();
     scene.environment = makeEnv(renderer);
     var camera = new T.PerspectiveCamera(FOV, 1, 0.1, 200);
-    scene.add(new T.HemisphereLight(0xffffff, 0x403c48, 0.3));
+    scene.add(new T.HemisphereLight(0xffffff, 0x143070, 0.3));
     var key = new T.DirectionalLight(0xffffff, 0.6);
     key.position.set(4, 6, 5);
     scene.add(key);
-    var rim = new T.DirectionalLight(0xff6a5a, 0.3);
+    var rim = new T.DirectionalLight(0x5ea2ff, 0.3);
     rim.position.set(-6, 1, -4);
     scene.add(rim);
 

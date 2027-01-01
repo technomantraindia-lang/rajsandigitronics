@@ -42,7 +42,7 @@
         }
         traces.push({ pts: pts, len: len });
       }
-      b.strokeStyle = "rgba(160,140,230,.14)";
+      b.strokeStyle = "rgba(140,167,230,.14)";
       b.lineWidth = 1.2;
       traces.forEach(function (t) {
         b.beginPath();
@@ -54,7 +54,7 @@
       });
       pulses = [];
       var n = Math.min(26, Math.max(8, Math.round(W / 60)));
-      for (var j = 0; j < n; j++) pulses.push({ t: traces[j % traces.length], d: Math.random() * 300, v: 70 + Math.random() * 130, c: j % 3 === 0 ? "91,228,155" : "255,122,90" });
+      for (var j = 0; j < n; j++) pulses.push({ t: traces[j % traces.length], d: Math.random() * 300, v: 70 + Math.random() * 130, c: j % 3 === 0 ? "143,224,255" : "94,162,255" });
     }
 
     function at(trace, d) {
@@ -87,7 +87,7 @@
         }
       });
       /* oscilloscope trace along the bottom edge */
-      [["255,106,90", 0.5, 0.021, 2.4], ["91,228,155", 0.28, 0.034, -1.7]].forEach(function (w, i) {
+      [["94,162,255", 0.55, 0.021, 2.4], ["143,224,255", 0.3, 0.034, -1.7]].forEach(function (w, i) {
         ctx.strokeStyle = "rgba(" + w[0] + "," + w[1] + ")";
         ctx.lineWidth = 1.6;
         ctx.beginPath();

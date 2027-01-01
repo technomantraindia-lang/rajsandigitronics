@@ -423,5 +423,18 @@
     });
   }
 
+  /* ---------- quick contact buttons ---------- */
+  var dock = document.createElement("nav");
+  dock.className = "dock";
+  dock.setAttribute("aria-label", "Quick contact");
+  dock.innerHTML = [
+    ["https://wa.me/919824298800", "chat", "WhatsApp", ' target="_blank" rel="noopener"'],
+    ["tel:+919824298800", "phone", "Call", ""],
+    ["contact.html#enquiry", "requirement", "Get a quote", ""]
+  ].map(function (b) {
+    return '<a href="' + b[0] + '"' + b[3] + ' title="' + b[2] + '"><img src="images/icons/' + b[1] + '.svg" alt="" width="30" height="30"><span>' + b[2] + "</span></a>";
+  }).join("");
+  document.body.appendChild(dock);
+
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

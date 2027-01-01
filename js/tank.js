@@ -189,9 +189,9 @@
         [32, 46].forEach(function (y) { line(x - 9, y, x + 9, y, "#a8481f", 9); });
       });
       shape([[170, 86], [430, 86], [430, 112], [520, 112], [520, 420], [430, 420], [430, 446], [170, 446], [170, 420], [80, 420], [80, 112], [170, 112]]);
-      ctx.fillStyle = "#2b2368"; ctx.fill();
-      ctx.strokeStyle = "#e9e7f4"; ctx.lineWidth = 6; ctx.stroke();
-      ctx.fillStyle = "#e9e7f4";
+      ctx.fillStyle = "#153276"; ctx.fill();
+      ctx.strokeStyle = "#e7ebf4"; ctx.lineWidth = 6; ctx.stroke();
+      ctx.fillStyle = "#e7ebf4";
       ctx.fillRect(130, 70, 340, 14); ctx.fillRect(200, 448, 40, 15); ctx.fillRect(360, 448, 40, 15);
 
       /* core and windings */
@@ -199,7 +199,7 @@
       glow.addColorStop(0, "rgba(255,106,42," + (0.45 * load) + ")");
       glow.addColorStop(1, "rgba(255,106,42,0)");
       ctx.fillStyle = glow; ctx.fillRect(130, 95, 340, 340);
-      ctx.fillStyle = "#6f6a9c";
+      ctx.fillStyle = "#6a799c";
       ctx.fillRect(200, 142, 200, 24); ctx.fillRect(200, 366, 200, 24);
       [235, 300, 365].forEach(function (x) {
         ctx.fillRect(x - 9, 160, 18, 210);

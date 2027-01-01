@@ -344,7 +344,7 @@
 
     /* production machine with a spinning spindle */
     var mc = group(root, 2.2, -0.75, -0.5);
-    box(mc, 2.0, 1.7, 1.3, M.green, 0, 0, 0);
+    box(mc, 2.0, 1.7, 1.3, M.blue, 0, 0, 0);
     box(mc, 1.3, 0.8, 0.06, mat(0x122033, 0.4, 0.15), -0.2, 0.2, 0.66);
     var spindle = group(mc, -0.2, 0.2, 0.75);
     box(spindle, 0.55, 0.09, 0.09, M.brass, 0, 0, 0);
