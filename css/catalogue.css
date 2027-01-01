@@ -1,0 +1,55 @@
+/* Product catalogue: A4 sheets on screen, and the source of downloads/rajsan-catalogue.pdf */
+@page { size: A4; margin: 0; }
+body { background: #cfd5e2; font-size: 10.5pt; line-height: 1.5; }
+.toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 12px; background: var(--ink); color: #fff; }
+.toolbar .btn { padding: 9px 22px; }
+.sheet { position: relative; width: min(210mm, 100% - 20px); min-height: 297mm; margin: 20px auto; padding: 16mm 16mm 22mm; background: #fff; box-shadow: 0 20px 50px rgba(6, 16, 46, .25); overflow: hidden; }
+.sheet h2 { font-size: 19pt; color: var(--navy); border-bottom: 3px solid var(--navy); padding-bottom: 3mm; margin-bottom: 5mm; }
+.sheet h3 { font-size: 13pt; color: var(--navy); margin-bottom: 2mm; }
+.sheet p { margin-bottom: 3mm; }
+.sheet ul { padding-left: 5mm; color: var(--muted); }
+.sheet img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; gap: 10px; padding-top: 3mm; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--muted); }
+
+.cover { display: flex; flex-direction: column; padding: 0; background: var(--ink); color: #fff; }
+.cover-top { padding: 22mm 18mm 12mm; }
+.cover-top img { width: 46mm; height: auto; padding: 3mm; border-radius: 3mm; background: #fff; }
+.cover h1 { font-size: 40pt; margin-top: 12mm; letter-spacing: .06em; }
+.cover h1 small { display: block; font-size: 17pt; letter-spacing: .36em; color: var(--sky); }
+.cover p { color: #c8d2e8; font-size: 13pt; margin-top: 7mm; }
+.cover > img { width: 100%; height: 105mm; object-fit: cover; }
+.cover-base { margin-top: auto; padding: 10mm 18mm 16mm; background: var(--navy); font: 600 11pt var(--head); }
+
+.product { display: grid; grid-template-columns: 72mm minmax(0, 1fr); gap: 7mm; padding-bottom: 7mm; margin-bottom: 7mm; border-bottom: 1px solid var(--line); }
+.product + .product { border-bottom: 0; margin-bottom: 0; }
+.product > div > img { width: 100%; height: 52mm; object-fit: cover; border-radius: 3mm; margin-bottom: 4mm; }
+.tell { background: var(--paper); border-left: 4px solid var(--blue); border-radius: 2mm; padding: 3mm 4mm; margin-top: 3mm; }
+.tell b { display: block; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+
+.figures { display: grid; grid-template-columns: repeat(4, 1fr); margin: 5mm 0 7mm; background: var(--navy); color: #fff; border-radius: 3mm; text-align: center; }
+.figures div { padding: 5mm 2mm; font-size: 8.5pt; }
+.figures b { display: block; font: 700 17pt var(--head); }
+.sheet table { font-size: 9.5pt; border: 1px solid var(--line); }
+.sheet th, .sheet td { padding: 1.4mm 3mm; }
+.certs { display: flex; gap: 5mm; align-items: flex-start; margin-bottom: 5mm; }
+.certs figure { flex: var(--r) 1 0; text-align: center; font-size: 8.5pt; color: var(--muted); }
+.certs img { width: 100%; height: auto; border: 2px solid var(--navy); margin-bottom: 2mm; }
+.reach { background: var(--ink); color: #fff; border-radius: 3mm; padding: 6mm 7mm; margin-top: 5mm; }
+.reach h3 { color: #fff; }
+.reach p { color: #e8edfa; margin: 0 0 1mm; }
+
+@media screen and (max-width: 640px) {
+  .sheet { min-height: 0; padding: 20px 18px 70px; }
+  .sheet.cover { padding: 0; }
+  .product, .figures { grid-template-columns: 1fr; }
+  .certs { flex-direction: column; align-items: stretch; }
+  .certs figure { flex: none; }
+  .foot { left: 18px; right: 18px; flex-direction: column; gap: 0; }
+}
+@media print {
+  body { background: none; }
+  .toolbar { display: none; }
+  .sheet { width: 210mm; height: 296.8mm; min-height: 0; margin: 0; box-shadow: none; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

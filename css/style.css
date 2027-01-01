@@ -124,7 +124,7 @@ section.block { padding: 100px 0; }
 .field { margin-bottom: 20px; }
 .field label { display: flex; justify-content: space-between; font-weight: 600; font-size: .9rem; margin-bottom: 7px; }
 input[type=range] { width: 100%; accent-color: var(--blue); }
-input[type=text], input[type=tel], select, textarea { width: 100%; padding: 12px 14px; border: 1px solid #d0d4dd; border-radius: 10px; font: inherit; background: #fff; color: var(--ink); }
+input[type=text], input[type=tel], input[type=number], select, textarea { width: 100%; padding: 12px 14px; border: 1px solid #d0d4dd; border-radius: 10px; font: inherit; background: #fff; color: var(--ink); }
 .readout { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 8px; }
 .readout div { background: var(--ink); color: #fff; border-radius: 12px; padding: 16px; }
 .readout span { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
@@ -879,4 +879,42 @@ html.menu-open { overflow: hidden; }
   .dock span { position: static; width: auto; height: auto; clip-path: none; }
   .to-top { bottom: 70px; }
   .footer { padding-bottom: 82px; }
+}
+
+/* ---------- size calculator ---------- */
+#transformer, #stabilizer, #numbers { scroll-margin-top: 128px; }
+.split.calc { align-items: stretch; gap: 36px; }
+/* the answer is shown as a rating plate screwed to the unit */
+.plate { display: flex; flex-direction: column; padding: 38px 40px; border-radius: 16px; color: #fff; background: radial-gradient(circle, #b2bacc 0 4px, #1f49ad 5px 7px, transparent 8px) -1px -1px / calc(100% - 26px) calc(100% - 26px), linear-gradient(160deg, var(--navy), var(--ink)); box-shadow: 0 30px 60px rgba(0, 39, 130, .28); }
+.plate-top { font-size: .76rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--sky); }
+.plate-size { font: 700 clamp(2.4rem, 5vw, 3.8rem) var(--head); line-height: 1.15; margin: 6px 0 14px; }
+.plate dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, .18); }
+.plate dt { color: #c8d2e8; font-size: .92rem; }
+.plate dd { font: 700 1.05rem var(--head); text-align: right; }
+.plate p { color: #c8d2e8; font-size: .85rem; margin: 10px 0 20px; }
+.plate .btn { margin-top: auto; align-self: flex-start; background: #fff; border-color: #fff; color: var(--blue); }
+/* load sheet: one line per piece of equipment, totals underneath */
+.loads { max-width: 900px; margin-inline: auto; border-top: 3px solid var(--navy); }
+.load-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px 100px 90px 40px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.load-head { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+.l-motor { display: flex; align-items: center; gap: 8px; font-size: .88rem; cursor: pointer; }
+.l-motor input { width: 20px; height: 20px; accent-color: var(--blue); }
+.l-del, .load-add { border: 1px solid #c9ceda; background: #fff; color: var(--navy); cursor: pointer; font: 600 .88rem var(--body); }
+.l-del { width: 40px; height: 40px; border-radius: 50%; font-size: 1.3rem; }
+.load-add { margin-top: 16px; padding: 10px 22px; border-radius: 999px; }
+.load-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: end; margin-top: 30px; padding-top: 24px; border-top: 3px solid var(--navy); }
+.load-foot .field { margin: 0; }
+.load-foot > .field:first-child { grid-column: 1 / -1; }
+.load-total span { display: block; font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.load-total b { font: 700 1.6rem var(--head); color: var(--navy); }
+.load-total.big b { font-size: 2.4rem; color: var(--blue); }
+.load-foot .btn { grid-column: span 2; justify-self: end; text-align: center; }
+.table-wrap + .note { text-align: center; }
+@media (max-width: 580px) {
+  .plate { padding: 30px 24px; }
+  .load-head { display: none; }
+  .load-row { grid-template-columns: 1fr 80px 1fr 40px; }
+  .load-row .l-name { grid-column: 1 / -1; }
+  .load-foot { grid-template-columns: 1fr; gap: 16px; }
+  .load-foot .btn { grid-column: auto; justify-self: stretch; }
 }

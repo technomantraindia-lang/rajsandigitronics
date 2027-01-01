@@ -399,22 +399,63 @@
   /* ---------- enquiry form → visitor's mail app ---------- */
   var form = $("#enquiry");
   if (form) {
-    var query = new URLSearchParams(location.search), wanted = query.get("product");
-    if (wanted) $$("#product option").forEach(function (o) { if (o.value === wanted) o.selected = true; });
-    var draft = new URLSearchParams(location.search).get("message");
-    if (draft) $("#message").value = draft;
-    /* quantity and rating filled in on the production line page */
-    var asked = [["qty", "Quantity: "], ["rating", "Rating: "]].filter(function (a) { return query.get(a[0]); });
-    if (asked.length) $("#message").value = asked.map(function (a) { return a[1] + query.get(a[0]); }).join("\n");
+    /* the questions that matter for each product: [key, label, choices or example] */
+    var PHASE = ["phase", "Phase", ["Single phase", "Three phase"]], QTY = ["qty", "Quantity", "Number of pieces"];
+    var SPEC = {
+      "Transformer": [PHASE, ["cooling", "Cooling", ["Air cooled", "Oil cooled", "Not sure"]], ["vin", "Input voltage", "e.g. 415 V, 50 Hz"], ["vout", "Output voltage", "e.g. 110 V"], ["rating", "Rating", "VA, kVA or amps"], QTY],
+      "Current/Potential Transformer": [["type", "Type", ["Current transformer", "Potential transformer, 1 phase", "Potential transformer, 3 phase"]], ["ratio", "Ratio", "e.g. 200/5 A"], ["burden", "Burden", "VA"], ["accuracy", "Accuracy class", "e.g. 1.0"], ["voltage", "System voltage", "V"], QTY],
+      "Choke": [PHASE, ["inductance", "Inductance", "mH"], ["current", "Current", "A"], ["voltage", "Voltage", "V"], ["frequency", "Frequency", "Hz"], QTY],
+      "Stabilizer/CVT": [["type", "Type", ["Servo stabilizer", "CVT", "Not sure"]], PHASE, ["load", "Load", "kVA"], ["range", "Supply voltage range", "e.g. 170 to 270 V"], ["vout", "Output voltage", "e.g. 230 V"], QTY],
+      "H.V. Tester/Test Bench": [["unit", "Product to be tested", "e.g. transformers"], ["voltage", "Test voltage", "kV"], ["current", "Current range", "mA"], ["tests", "Tests to perform", "e.g. H.V., insulation"], ["stations", "Number of stations", "e.g. 1"], QTY]
+    };
+    var product = $("#product"), specBox = $("#specFields");
+    var query = new URLSearchParams(location.search), extra = [];
+
+    var specShow = function () {
+      specBox.textContent = "";
+      (SPEC[product.value] || []).forEach(function (f) {
+        var wrap = document.createElement("div"), label = document.createElement("label"), input;
+        wrap.className = "field";
+        label.htmlFor = "spec-" + f[0];
+        label.textContent = f[1];
+        if (Array.isArray(f[2])) {
+          input = document.createElement("select");
+          [""].concat(f[2]).forEach(function (v) { input.add(new Option(v || "Choose…", v)); });
+        } else {
+          input = document.createElement("input");
+          input.type = "text";
+          input.placeholder = f[2];
+        }
+        input.id = "spec-" + f[0];
+        input.dataset.label = f[1];
+        wrap.appendChild(label);
+        wrap.appendChild(input);
+        specBox.appendChild(wrap);
+      });
+    };
+
+    /* details filled in on the product, calculator and production line pages */
+    $$("option", product).forEach(function (o) { if (o.value === query.get("product")) o.selected = true; });
+    specShow();
+    query.forEach(function (value, key) {
+      if (key === "product" || key === "message") return;
+      var input = $("#spec-" + key.replace(/[^a-z]/g, ""));
+      if (input) input.value = value;
+      else if (key === "qty" || key === "rating") extra.push((key === "qty" ? "Quantity: " : "Rating: ") + value);
+    });
+    $("#message").value = [query.get("message")].concat(extra).filter(Boolean).join("\n");
+    product.addEventListener("change", specShow);
+
     var message = function () {
       var d = new FormData(form);
-      return "Name: " + d.get("name") + "\nCompany: " + (d.get("company") || "-") + "\nPhone: " + d.get("phone") +
-        "\nProduct: " + d.get("product") + "\n\n" + d.get("message");
+      var lines = ["Name: " + d.get("name"), "Company: " + (d.get("company") || "-"), "Phone: " + d.get("phone"), "Product: " + d.get("product")];
+      $$("input, select", specBox).forEach(function (el) { if (el.value) lines.push(el.dataset.label + ": " + el.value); });
+      return lines.join("\n") + (d.get("message") ? "\n\n" + d.get("message") : "");
     };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       location.href = "mailto:rajsandigitronics@yahoo.com?subject=" +
-        encodeURIComponent("Enquiry: " + $("#product").value) + "&body=" + encodeURIComponent(message());
+        encodeURIComponent("Enquiry: " + product.value) + "&body=" + encodeURIComponent(message());
       $("#formNote").textContent = "Your email app should now open with the enquiry filled in. Press Send there to deliver it.";
     });
     $("#viaWhatsApp").addEventListener("click", function () {
