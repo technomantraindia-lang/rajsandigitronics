@@ -93,7 +93,12 @@
 
       /* yaw that shows each part best */
       var view = { fins: -0.45, body: -0.2, cover: -0.5, conservator: -0.8, bushings: -0.15, valves: 0.65, base: -0.6 };
-      var info = { fit: [5.2, 4.6], floor: floor - 0.3, still: true, sway: 0.25, yaw: view.fins, pitch: 0.3, depth: 1.6 };
+      var info = { labels: [
+        { text: "Bushings", at: [-1.15, 1.9, -0.35], side: -1 },
+        { text: "Fin walls", at: [-1.2, -0.5, 1.39], side: -1 },
+        { text: "Conservator", at: [1.4, 2.35, -0.2], side: 1 },
+        { text: "Base channels", at: [1.05, -1.7, 1.55], side: 1 }
+      ], fit: [5.2, 4.6], floor: floor - 0.3, still: true, sway: 0.25, yaw: view.fins, pitch: 0.3, depth: 1.6 };
       var want = view.fins;
       info.set = function (key, value) {
         if (!parts[value]) return;
@@ -113,12 +118,12 @@
   })();
 
   /* ---------- the text beside the model ---------- */
-  var partBox = $(".tk-parts"), partText = $("#partText");
+  var partBox = $("#partPick"), partText = $("#partText");
   if (partBox) partBox.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
     partText.textContent = b.dataset.text;
-    $$(".tk-parts button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    $$("#partPick button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
   });
 
   /* ---------- oil circulation drawing (600 × 500 units) ---------- */

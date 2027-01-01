@@ -9,12 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/tank.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="tankpage">
+<body>
 <div class="progress"></div>
 <header class="header">
   <div class="wrap">
@@ -45,59 +44,74 @@
   </div>
 </header>
 <main>
+
+<section class="hero">
+  <div class="hero-mark" aria-hidden="true">OIL COOLED</div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="crumbs"><a href="index.html">Home</a> / <a href="products.html">Products</a> / Oil-Cooled Transformers</div>
+      <span class="eyebrow">Tank Type &middot; Oil Insulated</span>
+      <h1>Oil-cooled <span class="accent">transformers</span></h1>
+      <p>The core and windings sit in a steel tank filled with insulating oil. The oil insulates them and carries their heat to the fins.</p>
+      <div class="actions"><a class="btn" href="#parts">See the parts</a><a class="btn ghost" href="#oil">How it cools</a></div>
+    </div>
+    <div class="stage hero-stage" data-model="oil-tank" data-label="3D model of an oil-cooled transformer" data-labels data-pedestal></div>
+  </div>
+</section>
 <nav class="subnav" aria-label="On this page">
-  <div class="wrap"><a href="#parts">Parts</a><a href="#oil">How it cools</a><a href="#check">Seven things</a><a href="#faq">Questions</a><a href="#field">On site</a></div>
+  <div class="wrap"><a href="#parts">Parts</a><a href="#oil">How it cools</a><a href="#check">Seven things</a><a href="#field">On site</a><a href="#faq">FAQ</a><a href="#enquire">Enquire</a></div>
 </nav>
 
-<section class="tk-hero" id="parts">
+<section class="block" id="parts">
   <div class="wrap">
-    <h1 class="tk-title">Oil-cooled transformers</h1>
-    <div class="tk-pick">
-      <div class="tk-parts" data-use="part">
-        <span>Pick a part</span>
-        <button type="button" class="on" aria-pressed="true" data-val="fins" data-text="Thin folds of steel along the tank wall. Warm oil passes inside them and air passes outside, so they give the heat away.">Fin walls</button>
-        <button type="button" aria-pressed="false" data-val="body" data-text="The welded steel box that holds the core, the windings and the insulating oil.">Tank body</button>
-        <button type="button" aria-pressed="false" data-val="cover" data-text="Closes the tank over a gasket to keep moisture out. Lugs on top are used for lifting.">Top cover</button>
-        <button type="button" aria-pressed="false" data-val="conservator" data-text="A small drum above the cover. It takes up the oil as it expands and keeps the tank full as it cools.">Conservator</button>
-        <button type="button" aria-pressed="false" data-val="bushings" data-text="Porcelain insulators that carry the winding leads safely through the metal cover.">Bushings</button>
-        <button type="button" aria-pressed="false" data-val="valves" data-text="Used to fill the tank, drain it and draw an oil sample for checking.">Valves</button>
-        <button type="button" aria-pressed="false" data-val="base" data-text="Steel channels under the tank, used to fix, lift and move the unit.">Base channels</button>
-      </div>
-      <div class="stage use-stage tk-stage" data-model="oil-tank" data-label="3D model of an oil-cooled transformer with the chosen part highlighted"></div>
-      <div class="tk-about">
+    <div class="head center" data-reveal="up"><span class="eyebrow">Construction</span><h2>Pick a part of the tank</h2><p>Choose a name and the part lights up on the model.</p></div>
+    <div class="used-box tk-box" data-reveal="zoom">
+      <div class="stage use-stage" data-model="oil-tank" data-label="3D model of an oil-cooled transformer with the chosen part highlighted"></div>
+      <div class="used-bar">
+        <div class="seg" id="partPick" data-use="part">
+          <button type="button" class="on" aria-pressed="true" data-val="fins" data-text="Thin folds of steel along the tank wall. Warm oil passes inside them and air passes outside, so they give the heat away.">Fin walls</button>
+          <button type="button" aria-pressed="false" data-val="body" data-text="The welded steel box that holds the core, the windings and the insulating oil.">Tank body</button>
+          <button type="button" aria-pressed="false" data-val="cover" data-text="Closes the tank over a gasket to keep moisture out. Lugs on top are used for lifting.">Top cover</button>
+          <button type="button" aria-pressed="false" data-val="conservator" data-text="A small drum above the cover. It takes up the oil as it expands and keeps the tank full as it cools.">Conservator</button>
+          <button type="button" aria-pressed="false" data-val="bushings" data-text="Porcelain insulators that carry the winding leads safely through the metal cover.">Bushings</button>
+          <button type="button" aria-pressed="false" data-val="valves" data-text="Used to fill the tank, drain it and draw an oil sample for checking.">Valves</button>
+          <button type="button" aria-pressed="false" data-val="base" data-text="Steel channels under the tank, used to fix, lift and move the unit.">Base channels</button>
+        </div>
         <p id="partText" aria-live="polite">Thin folds of steel along the tank wall. Warm oil passes inside them and air passes outside, so they give the heat away.</p>
-        <a class="btn slant" href="contact.html?product=Transformer">Get a price</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="tk-oil" id="oil">
-  <div class="wrap">
+<section class="block dark" id="oil">
+  <div class="wrap split">
     <div data-reveal="left">
-      <h2 class="tk-title">Heat does the pumping.</h2>
-      <p>Under load the windings warm up. The hot oil rises to the cover, sinks down through the fins, and returns cooled at the bottom.</p>
+      <span class="eyebrow">How it cools</span>
+      <h2>Heat does the pumping</h2>
+      <p class="lede">Under load the windings warm up. The hot oil rises to the cover, sinks down through the fins, and returns cooled at the bottom.</p>
       <div class="tk-load">
         <label for="load">Transformer load <output id="loadOut">70%</output></label>
         <input type="range" id="load" min="0" max="100" value="70">
         <small id="loadState"></small>
       </div>
     </div>
-    <canvas id="oilCanvas" role="img" aria-label="Cross section of an oil-cooled transformer: oil rises past the windings and falls through the fins"></canvas>
+    <div class="used-box tk-canvas" data-reveal="right">
+      <canvas id="oilCanvas" role="img" aria-label="Cross section of an oil-cooled transformer: oil rises past the windings and falls through the fins"></canvas>
+    </div>
   </div>
 </section>
 
-<section class="tk-check" id="check">
+<section class="block white" id="check">
   <div class="wrap">
-    <figure class="tk-photo">
-      <div class="tk-frame">
-        <img src="images/real/oil-transformer.jpg" alt="Oil-cooled transformer with finned walls, conservator and bushings" width="1280" height="1179">
-        <span class="tk-focus" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </div>
-      <figcaption>Representative photograph.</figcaption>
-    </figure>
-    <div>
-      <h2 class="tk-title">Seven things<br>to check</h2>
+    <div class="head center" data-reveal="up"><span class="eyebrow">Inspection</span><h2>Seven things to check</h2><p>Scroll down the list and the frame moves to that part on the photograph.</p></div>
+    <div class="tk-cols">
+      <figure class="tk-photo">
+        <div class="tk-frame">
+          <img src="images/real/oil-transformer.jpg" alt="Oil-cooled transformer with finned walls, conservator and bushings" width="1280" height="1179">
+          <span class="tk-focus" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <figcaption>Representative photograph.</figcaption>
+      </figure>
       <ol class="tk-list">
         <li class="on" data-box="26.5,40.7,48,46"><h3>Fins around the tank</h3><p>Even, straight folds give the oil a large surface to cool on. Look for dents and oil stains.</p></li>
         <li data-box="55,25,22.5,18"><h3>Oil conservator</h3><p>The drum above the cover gives warm oil room to expand.</p></li>
@@ -111,10 +125,17 @@
   </div>
 </section>
 
-<section class="tk-ask" id="faq">
+<section class="block" id="field">
+  <div class="wrap split">
+    <div data-reveal="left"><span class="eyebrow">On site</span><h2>Built to stand outside</h2><p class="lede">Oil insulates the windings and carries their heat to the tank wall, and the sealed tank shuts out rain and dust.</p><ul class="ticks"><li>Natural oil cooling: warm oil rises, cooled oil sinks</li><li>Gasketed cover to keep moisture out</li><li>Base channels to fix, lift and move the unit</li></ul></div>
+    <figure class="media" data-reveal="right"><img src="images/real/oil-field.jpg" alt="Distribution transformer mounted between two poles beside a field" width="1280" height="960" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="block white" id="faq">
   <div class="wrap">
-    <h2 class="tk-title" data-reveal="up">Before you order</h2>
-    <div class="faq tk-faq" data-reveal="up">
+    <div class="head center" data-reveal="up"><span class="eyebrow">FAQ</span><h2>Before you order</h2></div>
+    <div class="faq" data-reveal="up">
       <details><summary>What rating can you build?</summary><p>Tell us the kVA, primary and secondary voltage and phase, and we will confirm whether we can build it.</p></details>
       <details><summary>Single phase or three phase?</summary><p>Rajsan Electromech makes both single phase and three phase transformers.</p></details>
       <details><summary>Does it need a pump or a fan?</summary><p>Natural oil cooling needs neither: warm oil rises and cooled oil sinks by itself. Some large ratings add fans.</p></details>
@@ -124,14 +145,27 @@
   </div>
 </section>
 
-<section class="tk-field" id="field">
-  <img src="images/real/oil-field.jpg" alt="Distribution transformer mounted between two poles beside a field" width="1280" height="960" loading="lazy">
-  <div class="wrap" data-reveal="up">
-    <h2 class="tk-title">Built to stand outside</h2>
-    <p>Oil insulates the windings and carries their heat to the tank wall, and the sealed tank shuts out rain and dust.</p>
+<section class="block related">
+  <div class="wrap">
+    <div class="head center" data-reveal="up"><span class="eyebrow">Keep exploring</span><h2>Other products</h2></div>
+    <div class="v-links" data-stagger="up">
+      <a class="item" href="transformers.html"><img class="shot" src="images/real/product-transformer.jpg" alt="" width="1000" height="667" loading="lazy"><h3>Transformers</h3><span class="more">See how it's made &rarr;</span></a>
+      <a class="item" href="instrument-transformers.html"><img class="shot" src="images/real/product-ct-pt.jpg" alt="" width="1000" height="667" loading="lazy"><h3>CT &amp; PT</h3><span class="more">See how it's made &rarr;</span></a>
+      <a class="item" href="chokes.html"><img class="shot" src="images/real/product-choke.jpg" alt="" width="1000" height="667" loading="lazy"><h3>Chokes</h3><span class="more">See how it's made &rarr;</span></a>
+      <a class="item" href="stabilizers.html"><img class="shot" src="images/real/product-stabilizer.jpg" alt="" width="1000" height="667" loading="lazy"><h3>Stabilizers &amp; CVT</h3><span class="more">See how it's made &rarr;</span></a>
+    </div>
   </div>
 </section>
-
+<section class="cta" id="enquire">
+  <div class="wrap" data-reveal="zoom">
+    <h2>Need an oil-cooled transformer?</h2>
+    <p>Share the rating, voltages, phase and quantity.</p>
+    <div class="actions">
+      <a class="btn" href="contact.html?product=Transformer">Get a price</a>
+      <a class="btn ghost" href="tel:+919824298800">Call +91 98242 98800</a>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="footer">
   <div class="wrap">
@@ -168,6 +202,7 @@
 <script src="js/vendor/three.min.js"></script>
 <script src="js/models.js"></script>
 <script src="js/tank.js"></script>
+<script src="js/banner.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

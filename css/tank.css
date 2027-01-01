@@ -1,96 +1,46 @@
-/* Oil-cooled transformers page (oil-cooled-transformers.html) */
-.tankpage { --deep: #1a1240; --mist: #ebe9f1; --tall: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; }
-.tankpage main { padding-top: 76px; }
-.tankpage .header { background: var(--ink); }
-.tankpage .subnav { background: var(--deep); border-bottom: 0; }
-.tankpage .subnav a { color: #fff; }
-.tankpage .subnav a:hover { background: rgba(255,255,255,.12); }
-.tankpage .subnav a.on { background: var(--copper); }
+/* Oil-cooled transformers page (oil-cooled-transformers.html).
+   Colours, type and section layouts come from style.css. */
 #oil, #check, #field { scroll-margin-top: 128px; }
 
-.tk-title { font-family: var(--tall); font-weight: 900; letter-spacing: -.005em; line-height: .94; color: var(--indigo); }
-h2.tk-title { font-size: clamp(2.8rem, 6vw, 5.2rem); }
+/* ---------- pick a part ---------- */
+.tk-box { color: #fff; }
+.tk-box .used-bar { flex-direction: column; text-align: center; }
+.tk-box .seg { justify-content: center; border-radius: 26px; }
+.tk-box .used-bar p { color: #cfc8e8; max-width: 70ch; min-height: 3.3em; }
 
-/* slanted buttons */
-.tankpage .btn.slant { border: 0; border-radius: 0; background: var(--copper); color: var(--ink); padding: 14px 40px 14px 22px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
-.tankpage .btn.slant:hover { box-shadow: none; background: #ef9148; }
-
-/* ---------- 1. pick a part ---------- */
-.tk-hero { background: var(--mist); padding: 22px 0 40px; overflow: hidden; }
-.tk-hero h1 { font-size: clamp(3.2rem, 9.6vw, 8.4rem); text-align: center; }
-.tk-pick { display: grid; grid-template-columns: 220px minmax(0, 1fr) 250px; gap: 20px; align-items: end; }
-.tk-parts > span { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-.tk-parts button { display: block; width: 100%; text-align: left; background: none; border: 0; border-left: 8px solid transparent; padding: 1px 0 1px 0; font: 800 1.7rem/1.15 var(--tall); color: var(--indigo); cursor: pointer; transition: padding .25s, border-color .25s, font-size .25s; }
-.tk-parts button:hover { padding-left: 6px; }
-.tk-parts button.on { border-left-color: var(--copper); padding-left: 12px; font-size: 2.3rem; }
-.tk-stage { height: clamp(360px, 60vh, 560px); margin-top: -10px; color: var(--indigo); }
-.tk-about { padding-bottom: 34px; }
-.tk-about p { color: var(--ink); min-height: 6.6em; }
-.tk-about .btn { margin-top: 18px; }
-
-/* ---------- 2. heat moves the oil ---------- */
-.tk-oil { background: var(--deep); color: #fff; padding: 70px 0; }
-.tk-oil .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 50px; align-items: center; }
-.tk-oil h2 { color: #fff; }
-.tk-oil p { color: #c9c3e6; margin-top: 18px; max-width: 44ch; }
+/* ---------- heat moves the oil ---------- */
 .tk-load { margin-top: 34px; max-width: 380px; }
 .tk-load label { display: flex; justify-content: space-between; align-items: flex-end; font-weight: 600; font-size: .9rem; }
-.tk-load output { font: 900 2.6rem/1 var(--tall); }
-.tk-load input { width: 100%; accent-color: var(--copper); margin-top: 8px; }
+.tk-load output { font: 700 2rem/1 var(--head); color: var(--coral); }
+.tk-load input { margin-top: 10px; }
 .tk-load small { display: block; opacity: .7; margin-top: 6px; min-height: 1.6em; }
+.tk-canvas { padding: 16px; }
 #oilCanvas { width: 100%; aspect-ratio: 6 / 5; display: block; }
 
-/* ---------- 3. seven things ---------- */
-.tk-check { background: #fff; padding: 80px 0 40px; }
-.tk-check .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 70px; align-items: start; }
+/* ---------- seven things ---------- */
+.tk-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: start; }
 .tk-photo { position: sticky; top: 148px; }
-.tk-frame { position: relative; aspect-ratio: 1280 / 1179; }
+.tk-frame { position: relative; overflow: hidden; aspect-ratio: 1280 / 1179; border-radius: 26px; box-shadow: 0 30px 60px rgba(46, 31, 79, .22); }
 .tk-frame img { width: 100%; height: 100%; object-fit: cover; }
-.tk-focus { position: absolute; left: 26.5%; top: 40.7%; width: 48%; height: 46%; pointer-events: none; box-shadow: 0 0 0 2000px rgba(26, 18, 64, .34); transition: left .5s, top .5s, width .5s, height .5s; }
-.tk-frame { overflow: hidden; }
-.tk-focus i { position: absolute; width: 26px; height: 26px; border: 0 solid var(--copper); }
-.tk-focus i:nth-child(1) { left: 0; top: 0; border-width: 5px 0 0 5px; }
-.tk-focus i:nth-child(2) { right: 0; top: 0; border-width: 5px 5px 0 0; }
-.tk-focus i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 5px 5px; }
-.tk-focus i:nth-child(4) { right: 0; bottom: 0; border-width: 0 5px 5px 0; }
-.tk-photo figcaption { margin-top: 8px; font-size: .78rem; color: var(--muted); }
-.tk-list { list-style: none; margin-top: 30px; }
-.tk-list li { min-height: 170px; padding: 26px 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: opacity .35s; }
-.tk-list h3 { font: 900 clamp(2rem, 3.4vw, 2.7rem)/1 var(--tall); color: var(--indigo); }
-.tk-list p { margin-top: 10px; max-width: 46ch; }
-.js .tk-list li:not(.on) { opacity: .3; }
-
-/* ---------- 4. questions ---------- */
-.tk-ask { background: var(--mist); padding: 90px 0; }
-.tk-ask .wrap { display: grid; grid-template-columns: 1fr 1.35fr; gap: 50px; align-items: start; }
-.tk-faq { width: 100%; margin: 0; border-top: 2px solid var(--ink); }
-.tankpage .tk-faq details { background: none; border: 0; border-bottom: 1px solid #c9c5d6; border-radius: 0; margin: 0; }
-.tankpage .tk-faq summary { padding-left: 0; }
-.tankpage .tk-faq details p { padding-left: 0; }
-.tankpage .tk-faq summary::after { right: 0; color: var(--ink); }
-
-/* ---------- 5. photo band ---------- */
-.tk-field { position: relative; min-height: 520px; display: flex; align-items: flex-end; color: #fff; }
-.tk-field img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tk-field::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(20, 15, 36, .92)); }
-.tk-field .wrap { position: relative; z-index: 1; padding: 40px 0; }
-.tk-field h2 { color: #fff; }
-.tk-field p { color: #e4dff5; max-width: 52ch; margin-top: 10px; }
+.tk-focus { position: absolute; left: 26.5%; top: 40.7%; width: 48%; height: 46%; pointer-events: none; box-shadow: 0 0 0 2000px rgba(20, 15, 36, .38); transition: left .5s, top .5s, width .5s, height .5s; }
+.tk-focus i { position: absolute; width: 26px; height: 26px; border: 0 solid var(--coral); }
+.tk-focus i:nth-child(1) { left: 0; top: 0; border-width: 4px 0 0 4px; }
+.tk-focus i:nth-child(2) { right: 0; top: 0; border-width: 4px 4px 0 0; }
+.tk-focus i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 4px 4px; }
+.tk-focus i:nth-child(4) { right: 0; bottom: 0; border-width: 0 4px 4px 0; }
+.tk-photo figcaption { margin-top: 10px; font-size: .78rem; color: var(--muted); }
+.tk-list { list-style: none; counter-reset: n; }
+.tk-list li { position: relative; counter-increment: n; min-height: 150px; padding: 24px 0 24px 70px; border-bottom: 1px solid var(--line); cursor: pointer; transition: opacity .35s; }
+.tk-list li::before { content: counter(n); position: absolute; left: 0; top: 22px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #d8d3e6; color: var(--indigo); font: 700 1.05rem var(--head); transition: background .3s, color .3s, box-shadow .3s; }
+.tk-list li.on::before { background: var(--red); color: #fff; box-shadow: 0 0 0 7px rgba(200, 32, 47, .18); }
+.tk-list h3 { font-size: 1.45rem; color: var(--indigo); }
+.tk-list p { margin-top: 8px; max-width: 46ch; }
+.js .tk-list li:not(.on) { opacity: .4; }
 
 @media (max-width: 900px) {
-  .tk-pick { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .tk-stage { grid-row: 1; height: 340px; }
-  .tk-parts { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-  .tk-parts > span { width: 100%; margin: 0; }
-  .tk-parts button, .tk-parts button.on { width: auto; border-left: 0; border-bottom: 4px solid transparent; padding: 0; font-size: 1.5rem; }
-  .tk-parts button.on { border-bottom-color: var(--copper); }
-  .tk-about { padding: 10px 0 0; }
-  .tk-about p { min-height: 4.8em; }
-  .tk-oil .wrap, .tk-check .wrap, .tk-ask .wrap { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .tk-check { padding-top: 50px; }
-  .tk-check .wrap { display: block; }
+  .tk-cols { display: block; }
   .tk-photo { top: 128px; z-index: 2; background: #fff; padding: 6px 0; }
-  .tk-frame { width: min(100%, 40vh); margin-inline: auto; }
+  .tk-frame { width: min(100%, 40vh); margin-inline: auto; border-radius: 16px; }
   .tk-photo figcaption { text-align: center; }
-  .tk-list li { min-height: 150px; }
+  .tk-list li { padding-left: 58px; }
 }
